@@ -9,19 +9,11 @@ with
                 then 'WEEKEND'
                 else 'BUSINESSDAY'
             end as day_type,
-            case 
-                when month(to_timestamp(started_at)) in (12,1,2)
-                then 'WINTER'
-                WHEN month(to_timestamp(started_at)) in (3,4,5)
-                then 'SPRING'
-                when month(to_timestamp(started_at)) in (6,7,8)
-                then 'SUMMER'
-                else 'AUTUMN'
-            end as station_of_year
-
-        from {{ source("demo", "bike") }},
+            {{ get_season ('started_at')}}
+            as station_of_year
+        from {{ source("demo", "bike") }}
         where started_at <> 'started_at'
     )
-
+    
 select *
 from cte
